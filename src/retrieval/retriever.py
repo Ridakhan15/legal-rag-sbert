@@ -6,6 +6,7 @@ import logging
 from src.models.embedder import SBERTEmbedder
 from src.retrieval.vector_store import FAISSVectorStore
 from src.config import config
+from src.utils.tracing import traceable
 
 logger = logging.getLogger(__name__)
 
@@ -22,6 +23,7 @@ class DocumentRetriever:
         else:
             self.vector_store = vector_store
     
+    @traceable(name="retrieve", run_type="retriever")
     def retrieve(
         self,
         query: str,

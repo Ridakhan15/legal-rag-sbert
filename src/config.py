@@ -46,7 +46,17 @@ class Config:
     # MLOps
     WANDB_PROJECT = "legal-rag-sbert"
     WANDB_API_KEY = os.getenv("WANDB_API_KEY")
-    
+
+    # LangSmith tracing (set LANGCHAIN_TRACING_V2=true in .env to enable)
+    LANGCHAIN_TRACING_V2 = os.getenv("LANGCHAIN_TRACING_V2", "false")
+    LANGCHAIN_API_KEY = os.getenv("LANGCHAIN_API_KEY")
+    LANGCHAIN_PROJECT = os.getenv("LANGCHAIN_PROJECT", "legal-rag-sbert")
+
+    # Semantic cache
+    CACHE_SIMILARITY_THRESHOLD = 0.93
+    CACHE_MAX_SIZE = 500
+    CACHE_TTL_SECONDS = 3600
+
     # API
     API_HOST = "0.0.0.0"
     API_PORT = 8000

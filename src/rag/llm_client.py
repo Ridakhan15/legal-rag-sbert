@@ -3,6 +3,7 @@ import logging
 from typing import Optional
 from huggingface_hub import InferenceClient
 from src.config import config
+from src.utils.tracing import traceable
 
 logger = logging.getLogger(__name__)
 
@@ -37,6 +38,7 @@ class LLMClient:
             self.client = None
             self.model = "mock"
     
+    @traceable(name="generate_answer", run_type="llm")
     def generate_answer(
         self,
         query: str,

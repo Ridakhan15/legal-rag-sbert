@@ -1,0 +1,13 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.git/
+.env
+Scrennshots/
+data/raw/
+data/processed/
+tests/
+scripts/
+app/
+*.md

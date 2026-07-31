@@ -154,6 +154,13 @@ async def global_exception_handler(request: Request, exc: Exception):
         content={"detail": "Internal server error. Please check server logs."}
     )
 
+@app.get("/cache-stats", tags=["Statistics"])
+async def get_cache_stats():
+    """Semantic cache hit rate and size — useful for tuning the similarity threshold"""
+    if pipeline is None:
+        raise HTTPException(status_code=503, detail="Pipeline not initialized")
+    return pipeline.cache_stats()
+
 @app.get("/stats", tags=["Statistics"])
 async def get_stats():
     """Get system statistics"""
